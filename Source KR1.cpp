@@ -121,7 +121,7 @@ int calcNeighbor(int** playField, int nRows, int nCols, int iCell, int jCell)
     return nAliveCells;
 }
 
-//Проверка, заполнено ли все поле мертвыми клетками для возможного выхода из игры
+//Проверка, заполнено ли все поле мертвыми клетками для возможного выхода из игры и подсчет живых
 bool checkPlayField(int** playField, int nRows, int nCols, int& nAliveCells)
 {
     nAliveCells = 0;
@@ -177,12 +177,12 @@ int main()
                     if(playFieldPrev[i][j] == 0 && nAliveNei == 3) {
                         playField[i][j] = 1;
                         //std::cout << "Alive: [" << i << "," << j << "] n: " << nAliveNei << std::endl;
-                        lChange = 1;
+                        lChange = true;
                     }
                     else if(playFieldPrev[i][j] == 1 && (nAliveNei < 2 || nAliveNei > 3)) {
                         playField[i][j] = 0;
                         //std::cout << "Not Alive: [" << i << "," << j << "] n: " << nAliveNei << std::endl;
-                        lChange = 1;
+                        lChange = true;
                     }
                 }
             }
