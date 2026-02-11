@@ -57,8 +57,7 @@ int** fillPlayField(int& nRows, int& nCols)
     int nX{};
     int nY{};
 
-    while (!ifile.eof()) {
-        ifile >> nX >> nY;
+    while (ifile >> nX >> nY) {
         playField[nX][nY] = 1;
     }
 	ifile.close();
@@ -160,6 +159,8 @@ int main()
         if(checkPlayField(playField, nRows, nCols, nAliveCells))
         {
             std::cout << "All cells are dead. Game over." << std::endl;
+            deletePlayField(playField, nRows);
+            deletePlayField(playFieldPrev, nRows);
             return 0;
         }
 
